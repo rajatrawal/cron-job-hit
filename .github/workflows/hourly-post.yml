@@ -1,0 +1,18 @@
+name: Hourly Billing Trigger
+
+on:
+  schedule:
+    
+    - cron: '0 * * * *'
+  workflow_dispatch:  # allows manual trigger from GitHub Actions tab
+
+jobs:
+  trigger_billing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send POST request to billing endpoint
+        run: |
+          curl -X POST https://societycars-a3eba0e0agh3d6b6.centralindia-01.azurewebsites.net/billing/generate/ \
+          -H "Content-Type: application/json" \
+          -d '{}'
