@@ -13,6 +13,6 @@ jobs:
     steps:
       - name: Send POST request to billing endpoint
         run: |
-          curl -X POST https://societycars-a3eba0e0agh3d6b6.centralindia-01.azurewebsites.net/billing/generate/ \
+          curl -X POST https://societycars-3eba0e0agh3d6b6.centralindia-01.azurewebsites.net/billing/generate/ \
           -H "Content-Type: application/json" \
           -d '{}'
